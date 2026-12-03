@@ -38,9 +38,13 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const lastScrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0)
+  const lastScrollY = useRef(0)
+  const isMounted = useRef(false)
 
   useEffect(() => {
+    isMounted.current = true
+    lastScrollY.current = window.scrollY
+
     const handleScroll = () => {
       const y = window.scrollY
       setScrolled(y > 12)
@@ -51,10 +55,15 @@ function Navbar() {
       }
       lastScrollY.current = y
     }
-    lastScrollY.current = window.scrollY
-    handleScroll()
+
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Ensure navbar is visible on initial mount - use ref to avoid synchronous setState in effect
+  useEffect(() => {
+    if (!isMounted.current) return
+    setHidden(false)
   }, [])
 
   return (

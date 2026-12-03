@@ -111,15 +111,15 @@ function DownloadMirrorCard({ mirror, loading, onDownload, gameSize, index }) {
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between rounded-input border border-border bg-surface px-4 py-3">
             <span className="text-body-sm text-on-surface-muted">Password</span>
-            <div className="flex items-center gap-3">
-              <code className={cn('rounded-md px-3 py-1 font-mono text-body-sm', 'bg-primary/10 text-primary')}>
-                {copied ? 'COPIED!' : 'PASS 👉'}
+            <div className="flex items-center gap-3 min-w-0">
+              <code className={cn('rounded-md px-3 py-1 font-mono text-body-sm truncate', 'bg-primary/10 text-primary')}>
+                {copied ? 'COPIED!' : mirror.password}
               </code>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={copyPassword}
-                className="gap-1.5"
+                className="gap-1.5 shrink-0"
                 aria-label={copied ? 'Copied' : 'Copy password'}
               >
                 {copied ? (

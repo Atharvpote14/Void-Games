@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { cn } from '@/utils/cn'
 
 export default function Footer() {
   return (

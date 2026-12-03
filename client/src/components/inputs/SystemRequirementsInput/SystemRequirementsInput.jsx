@@ -15,7 +15,7 @@ const DEFAULT_REQUIREMENTS = [
   { key: 'sound', label: 'Sound Card' },
 ]
 
-function RequirementRow({ key: keyProp, value, onChangeKey, onChangeValue, onRemove, index, isCustom }) {
+function RequirementRow({ key: keyProp, value, onChangeKey, onChangeValue, onRemove, index }) {
   const [customKey, setCustomKey] = useState('')
 
   const handleKeyChange = (e) => {
@@ -126,7 +126,6 @@ export function SystemRequirementsInput({ label, value, onChange, required = fal
               onChangeValue={changeValue}
               onRemove={() => removeItem(index)}
               index={index}
-              isCustom={!DEFAULT_REQUIREMENTS.some(r => r.key === item.key)}
             />
           ))}
         </div>

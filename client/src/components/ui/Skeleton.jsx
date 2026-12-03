@@ -1,6 +1,6 @@
 import { cn } from '../../lib/utils'
 
-function Skeleton({ className, variant = 'text', width, height, ...props }) {
+function Skeleton({ variant = 'text', width, height, ...props }) {
   const baseStyles = 'animate-shimmer rounded-md overflow-hidden'
   const bgStyles = 'bg-gradient-to-r from-surface via-surface-raised to-surface bg-[length:200%_100%]'
 
