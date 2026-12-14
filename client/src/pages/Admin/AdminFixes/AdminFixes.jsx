@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useCallback, useState, useEffect } from 'react'
+import { useSearchParams, useLocation } from 'react-router-dom'
 import { Eye, Pencil, Plus, Trash2 } from 'lucide-react'
 import AdminPageHeader from '@/components/admin/AdminPageHeader/AdminPageHeader'
 import AdminTable from '@/components/admin/AdminTable/AdminTable'
@@ -25,13 +25,21 @@ function AdminFixes() {
   usePageMeta({ title: 'Admin Fix Center', description: 'Manage game fixes' })
 
   const [searchParams, setSearchParams] = useSearchParams()
+  const location = useLocation()
   const page = Number(searchParams.get('page')) || 1
   const search = searchParams.get('q') || ''
   const [searchInput, setSearchInput] = useState(search)
-  const [formOpen, setFormOpen] = useState(false)
+  const [formOpen, setFormOpen] = useState(location.pathname.endsWith('/new'))
   const [editing, setEditing] = useState(null)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+
+  useEffect(() => {
+    if (location.pathname.endsWith('/new')) {
+      setEditing(null)
+      setFormOpen(true)
+    }
+  }, [location.pathname])
 
   const { data, loading, error, refetch } = useFetch(
     () =>
@@ -63,6 +71,14 @@ function AdminFixes() {
   const openCreate = () => {
     setEditing(null)
     setFormOpen(true)
+    setSearchParams(new URLSearchParams({ ...Object.fromEntries(searchParams), new: 'true' }))
+  }
+
+  const closeForm = () => {
+    setFormOpen(false)
+    const next = new URLSearchParams(searchParams)
+    next.delete('new')
+    setSearchParams(next)
   }
 
   const openEdit = (fix) => {
@@ -79,7 +95,7 @@ function AdminFixes() {
   }
 
   const handleSaved = () => {
-    setFormOpen(false)
+    closeForm()
     refetch()
   }
 
@@ -191,7 +207,7 @@ function AdminFixes() {
 
       <Drawer
         open={formOpen}
-        onClose={() => setFormOpen(false)}
+        onClose={closeForm}
         title={editing ? 'Edit Fix' : 'Add Fix'}
         className="w-full max-w-2xl"
       >

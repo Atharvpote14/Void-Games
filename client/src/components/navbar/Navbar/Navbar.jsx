@@ -39,18 +39,29 @@ function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const lastScrollY = useRef(0)
-  const isMounted = useRef(false)
+  const isInitialized = useRef(false)
 
   useEffect(() => {
-    isMounted.current = true
+    // Initialize lastScrollY to current position on mount
     lastScrollY.current = window.scrollY
+    isInitialized.current = true
 
     const handleScroll = () => {
       const y = window.scrollY
       setScrolled(y > 12)
-      if (y > lastScrollY.current && y > 120) {
+
+      // Always show navbar when at or near top of page (≤ 120px)
+      if (y <= 120) {
+        setHidden(false)
+        lastScrollY.current = y
+        return
+      }
+
+      // Only hide when scrolling DOWN past 120px
+      if (y > lastScrollY.current) {
         setHidden(true)
-      } else if (y < lastScrollY.current) {
+      } else {
+        // Show when scrolling UP
         setHidden(false)
       }
       lastScrollY.current = y
@@ -60,9 +71,9 @@ function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Ensure navbar is visible on initial mount - use ref to avoid synchronous setState in effect
+  // Ensure navbar is visible on initial load (handles page reload at scroll position)
   useEffect(() => {
-    if (!isMounted.current) return
+    if (!isInitialized.current) return
     setHidden(false)
   }, [])
 

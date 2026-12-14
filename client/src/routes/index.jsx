@@ -238,6 +238,12 @@ const router = createBrowserRouter([
             ),
           },
           {
+            path: 'fixes/new',
+            element: (
+              <AdminFixes />
+            ),
+          },
+          {
             path: 'users',
             element: (
               <AdminUsers />

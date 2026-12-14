@@ -108,11 +108,11 @@ function DownloadMirrorCard({ mirror, loading, onDownload, gameSize, index }) {
         description={`${mirror.mirror_name || mirror.provider} file extracting requires a password`}
         size="sm"
       >
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between rounded-input border border-border bg-surface px-4 py-3">
-            <span className="text-body-sm text-on-surface-muted">Password</span>
-            <div className="flex items-center gap-3 min-w-0">
-              <code className={cn('rounded-md px-3 py-1 font-mono text-body-sm truncate', 'bg-primary/10 text-primary')}>
+        <div className="flex flex-col w-full gap-4">
+          <div className="flex items-center justify-between w-full rounded-input border border-border bg-surface px-4 py-3 min-w-0">
+            <span className="text-body-sm text-on-surface-muted shrink-0 mr-2">Password</span>
+            <div className="flex items-center gap-3 min-w-0 flex-1 justify-end">
+              <code className={cn('rounded-md px-3 py-1 font-mono text-body-sm truncate max-w-[200px] sm:max-w-[260px]', 'bg-primary/10 text-primary')}>
                 {copied ? 'COPIED!' : mirror.password}
               </code>
               <Button

@@ -21,6 +21,13 @@ function Modal({
     xl: 'max-w-4xl',
   }
 
+  const sizeMaxWidths = {
+    sm: '24rem',   // 384px
+    md: '32rem',   // 512px
+    lg: '42rem',   // 672px
+    xl: '56rem',   // 896px
+  }
+
   useEffect(() => {
     if (!open) return
 
@@ -59,14 +66,18 @@ function Modal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
+            style={{
+              width: '100%',
+              maxWidth: sizeMaxWidths[size] || sizeMaxWidths.md,
+            }}
             className={cn(
-              'relative w-full overflow-hidden rounded-card border border-border bg-surface-raised shadow-card-hover',
+              'relative z-10 w-full shrink-0 overflow-hidden rounded-card border border-border bg-surface-raised shadow-card-hover',
               sizeClasses[size],
               className
             )}
           >
             <div className="flex items-start justify-between gap-4 border-b border-border px-4 py-3">
-              <div>
+              <div className="min-w-0 flex-1">
                 {title && (
                   <h2 className="text-headline-sm font-semibold text-on-surface">
                     {title}
@@ -81,7 +92,7 @@ function Modal({
                   type="button"
                   onClick={onClose}
                   aria-label="Close dialog"
-                  className="grid size-9 cursor-pointer place-items-center rounded-md border border-border text-on-surface-muted transition-colors hover:border-primary hover:text-on-surface"
+                  className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-md border border-border text-on-surface-muted transition-colors hover:border-primary hover:text-on-surface"
                 >
                   <X className="size-4.5" />
                 </button>
@@ -95,5 +106,6 @@ function Modal({
     document.body
   )
 }
+
 
 export default Modal

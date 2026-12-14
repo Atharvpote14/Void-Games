@@ -275,7 +275,7 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
           provider: link.provider,
           mirror_name: link.mirror_name.trim(),
           download_url: link.download_url.trim(),
-          file_size: gbToBytes(form.size_gb || link.size_gb),
+          file_size: gbToBytes(link.size_gb || form.size_gb),
           password: link.password.trim(),
           is_active: link.is_active,
         })),
