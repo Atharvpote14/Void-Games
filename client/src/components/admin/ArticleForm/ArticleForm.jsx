@@ -231,7 +231,7 @@ function ArticleForm({ kind, article, open = false, onSave }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <TextInput
           label="Title"
           required
@@ -242,6 +242,7 @@ function ArticleForm({ kind, article, open = false, onSave }) {
               ? 'e.g. How to Install Mods Safely'
               : 'e.g. Fix Game Crashing on Launch'
           }
+          className="md:col-span-2 lg:col-span-3"
         />
         <TextInput
           label="Slug"
@@ -318,14 +319,14 @@ function ArticleForm({ kind, article, open = false, onSave }) {
             onChange={(event) => setField('symptoms', event.target.value)}
             placeholder="What does the user see or experience?"
           />
-          <div className="flex flex-col gap-3">
+           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
               <ListOrdered className="size-4.5 text-primary" />
-              <h3 className="font-display text-sm font-bold tracking-wide text-text-primary uppercase">
+              <h3 className="font-display text-sm font-bold tracking-wide text-on-surface uppercase">
                 Solution Steps
               </h3>
             </div>
-            <p className="text-xs text-text-muted">
+            <p className="text-body-xs text-on-surface-muted">
               Add each fix step individually. Steps are shown numbered on the fix
               page. Lines starting with `## ` are rendered as section headings.
             </p>
@@ -342,41 +343,41 @@ function ArticleForm({ kind, article, open = false, onSave }) {
                       handleStepChange(index, event.target.value)
                     }
                     placeholder={`Step ${index + 1}`}
-                    className="flex-1"
+                    className="flex-1 min-w-0"
                   />
                   <button
                     type="button"
                     onClick={() => removeStep(index)}
                     aria-label="Remove step"
                     title="Remove step"
-                    className="mt-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-input border border-border-default text-text-muted transition-colors hover:border-danger/50 hover:text-danger"
+                    className="mt-2 grid size-10 shrink-0 cursor-pointer place-items-center rounded-md border border-border text-on-surface-muted transition-colors hover:border-danger/50 hover:text-danger"
                   >
-                    <Trash2 className="size-4" />
+                    <Trash2 className="size-3.5" />
                   </button>
                 </div>
               ))}
             </div>
-            <div>
-              <Button type="button" variant="ghost" size="sm" onClick={addStep}>
+            <div className="pt-2">
+              <Button type="button" variant="ghost" size="sm" onClick={addStep} className="w-full md:w-auto">
                 <Plus className="size-4" />
                 Add Step
               </Button>
             </div>
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
               <Link2 className="size-4.5 text-primary" />
-              <h3 className="font-display text-sm font-bold tracking-wide text-text-primary uppercase">
+              <h3 className="font-display text-sm font-bold tracking-wide text-on-surface uppercase">
                 Optional Links
               </h3>
             </div>
-            <p className="text-xs text-text-muted">
+            <p className="text-body-xs text-on-surface-muted">
               Attach download links or useful resources. Users will see them as
               buttons on the fix page.
             </p>
             <div className="flex flex-col gap-3">
               {form.links.map((link, index) => (
-                <div key={index} className="flex items-end gap-2">
+                <div key={index} className="flex items-start gap-2">
                   <TextInput
                     label="Label"
                     value={link.label}
@@ -384,7 +385,7 @@ function ArticleForm({ kind, article, open = false, onSave }) {
                       handleLinkChange(index, 'label', event.target.value)
                     }
                     placeholder="e.g. Download fix pack"
-                    className="w-2/5"
+                    className="w-full md:w-1/3"
                   />
                   <TextInput
                     label="URL"
@@ -393,22 +394,22 @@ function ArticleForm({ kind, article, open = false, onSave }) {
                       handleLinkChange(index, 'url', event.target.value)
                     }
                     placeholder="https://..."
-                    className="flex-1"
+                    className="flex-1 min-w-0"
                   />
                   <button
                     type="button"
                     onClick={() => removeLink(index)}
                     aria-label="Remove link"
                     title="Remove link"
-                    className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-input border border-border-default text-text-muted transition-colors hover:border-danger/50 hover:text-danger"
+                    className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-md border border-border text-on-surface-muted transition-colors hover:border-danger/50 hover:text-danger"
                   >
-                    <Trash2 className="size-4" />
+                    <Trash2 className="size-3.5" />
                   </button>
                 </div>
               ))}
             </div>
-            <div>
-              <Button type="button" variant="ghost" size="sm" onClick={addLink}>
+            <div className="pt-2">
+              <Button type="button" variant="ghost" size="sm" onClick={addLink} className="w-full md:w-auto">
                 <Plus className="size-4" />
                 Add Link
               </Button>

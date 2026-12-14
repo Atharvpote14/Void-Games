@@ -16,11 +16,12 @@ import {
   Rocket,
   Users,
   Wrench,
+  X,
 } from 'lucide-react'
 import Logo from '@/components/common/Logo/Logo'
 import Avatar from '@/components/common/Avatar/Avatar'
 import Drawer from '@/components/modal/Drawer/Drawer'
-import Navbar from '@/components/navbar/Navbar/Navbar'
+import IconButton from '@/components/buttons/IconButton/IconButton'
 import { useAuth } from '@/hooks/useAuth'
 import { cn } from '@/utils/cn'
 
@@ -49,10 +50,10 @@ function NavItems() {
           end={end}
           className={({ isActive }) =>
             cn(
-              'flex cursor-pointer items-center gap-3 rounded-btn px-3.5 py-2.5 text-sm font-medium transition-all duration-200',
+              'flex cursor-pointer items-center gap-3 rounded-md px-3.5 py-2.5 text-body-sm font-medium transition-all duration-150',
               isActive
-                ? 'bg-primary/10 text-primary shadow-[inset_0_0_0_1px_rgba(46,168,255,0.25)]'
-                : 'text-text-muted hover:bg-white/5 hover:text-text-primary'
+                ? 'bg-primary/10 text-primary shadow-[inset_0_0_0_1px_rgba(42,169,224,0.25)]'
+                : 'text-on-surface-muted hover:bg-surface-raised hover:text-on-surface'
             )
           }
         >
@@ -74,7 +75,7 @@ function SidebarContent({ onNavigate }) {
   }
 
   return (
-    <div className="flex h-full flex-col gap-6 p-5">
+    <div className="flex h-full flex-col gap-6 p-4">
       <Logo
         to="/"
         onClick={onNavigate}
@@ -84,23 +85,23 @@ function SidebarContent({ onNavigate }) {
 
       <NavItems />
 
-      <div className="mt-auto flex flex-col gap-3 border-t border-border-default pt-4">
+      <div className="mt-auto flex flex-col gap-3 border-t border-border pt-4">
         <Link
           to="/"
           onClick={onNavigate}
-          className="flex items-center gap-3 rounded-btn px-3.5 py-2 text-sm text-text-muted transition-colors hover:bg-white/5 hover:text-text-primary"
+          className="flex items-center gap-3 rounded-md px-3.5 py-2 text-body-sm text-on-surface-muted transition-colors hover:bg-surface-raised hover:text-on-surface"
         >
           <ExternalLink className="size-4.5" />
           View site
         </Link>
-        <div className="flex items-center justify-between gap-3 rounded-btn border border-border-default px-3.5 py-2.5">
+        <div className="flex items-center justify-between gap-3 rounded-md border border-border px-3.5 py-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
             <Avatar src={user?.avatar} name={user?.name} size="sm" />
             <span className="min-w-0">
-              <span className="block truncate text-sm font-medium text-text-primary">
+              <span className="block truncate text-body-sm font-medium text-on-surface">
                 {user?.name}
               </span>
-              <span className="block text-xs text-primary">Admin</span>
+              <span className="block text-body-xs text-primary">Admin</span>
             </span>
           </div>
           <button
@@ -108,7 +109,7 @@ function SidebarContent({ onNavigate }) {
             onClick={handleSignOut}
             aria-label="Sign out"
             title="Sign out"
-            className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-xl border border-border-default text-text-muted transition-colors hover:border-danger/50 hover:text-danger"
+            className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-md border border-border text-on-surface-muted transition-colors hover:border-danger/50 hover:text-danger"
           >
             <LogOut className="size-4" />
           </button>
@@ -118,14 +119,35 @@ function SidebarContent({ onNavigate }) {
   )
 }
 
+function AdminHeader({ onMenuClick }) {
+  return (
+    <header className="fixed top-0 left-0 right-0 z-40 h-14 border-b border-border bg-surface/95 backdrop-blur-xl flex items-center justify-between px-4 md:px-6">
+      <div className="flex items-center gap-3">
+        <IconButton
+          label="Open admin menu"
+          onClick={onMenuClick}
+          className="lg:hidden"
+          aria-expanded="false"
+        >
+          <Menu className="size-5" />
+        </IconButton>
+        <Logo />
+      </div>
+      <div className="flex items-center gap-3">
+        <span className="hidden sm:block text-body-sm text-on-surface-muted font-medium">Admin Panel</span>
+      </div>
+    </header>
+  )
+}
+
 function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-void-bg">
-      <Navbar />
+    <div className="min-h-screen bg-neutral">
+      <AdminHeader onMenuClick={() => setMobileOpen(true)} />
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border-default bg-void-sidebar lg:block pt-[60px]">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-surface lg:block pt-14">
         <SidebarContent />
       </aside>
 
@@ -134,12 +156,12 @@ function AdminLayout() {
         onClose={() => setMobileOpen(false)}
         title="Admin Panel"
         side="left"
-        className="w-72 max-w-[85vw] bg-void-sidebar"
+        className="w-72 max-w-[85vw] bg-surface"
       >
         <SidebarContent onNavigate={() => setMobileOpen(false)} />
       </Drawer>
 
-      <div className="lg:pl-64 pt-[60px]">
+      <div className="lg:pl-64 pt-14">
         <main className="p-4 md:p-6 lg:p-8">
           <Outlet />
         </main>
