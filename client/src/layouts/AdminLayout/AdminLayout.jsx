@@ -123,10 +123,7 @@ function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-void-bg">
-      {/* Admin layout forces navbar visibility */}
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <Navbar />
-      </div>
+      <Navbar />
 
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border-default bg-void-sidebar lg:block pt-[60px]">
         <SidebarContent />
