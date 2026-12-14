@@ -95,7 +95,7 @@ function initForm(game) {
 
 function Section({ title, description, children }) {
   return (
-    <Card className="flex flex-col gap-5 p-6">
+    <Card className="flex flex-col gap-5 p-6 min-w-0">
       <div>
         <h2 className="font-display text-base font-bold text-text-primary">{title}</h2>
         {description && <p className="mt-0.5 text-xs text-text-muted">{description}</p>}
@@ -318,7 +318,7 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
+    <form onSubmit={handleSubmit} className="max-w-[900px] w-full mx-auto flex flex-col gap-6" noValidate>
       {formError && (
         <div className="rounded-card border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">
           {formError}
@@ -326,13 +326,14 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
       )}
 
       <Section title="Basic Information" description="Core details shown on the game page.">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 min-w-0">
           <TextInput
             label="Game Name"
             required
             value={form.title}
             onChange={(event) => handleTitleChange(event.target.value)}
             placeholder="e.g. Grand Theft Auto V"
+            className="min-w-0"
           />
           <TextInput
             label="Slug"
@@ -343,31 +344,36 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
             }}
             placeholder="grand-theft-auto-v"
             hint="Used in the URL. Auto-generated from the name."
+            className="min-w-0"
           />
           <TextInput
             label="Developer"
             value={form.developer}
             onChange={(event) => setField('developer', event.target.value)}
             placeholder="e.g. Rockstar North"
+            className="min-w-0"
           />
           <TextInput
             label="Publisher"
             value={form.publisher}
             onChange={(event) => setField('publisher', event.target.value)}
             placeholder="e.g. Rockstar Games"
+            className="min-w-0"
           />
           <TextInput
             label="Version"
             value={form.version}
             onChange={(event) => setField('version', event.target.value)}
             placeholder="e.g. 1.0.3095"
+            className="min-w-0"
           />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 min-w-0">
             <TextInput
               label="Release Date"
               type="date"
               value={form.release_date}
               onChange={(event) => setField('release_date', event.target.value)}
+              className="min-w-0"
             />
             <TextInput
               label="Size (GB)"
@@ -378,6 +384,7 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
               onChange={(event) => handleSizeChange(event.target.value)}
               placeholder="e.g. 112.5"
               hint="Applies to the game and every mirror below."
+              className="min-w-0"
             />
           </div>
           <Select
@@ -389,6 +396,7 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
               value: category.id,
             }))}
             placeholder="Select a category"
+            className="min-w-0"
           />
         </div>
         <TextArea
@@ -398,6 +406,7 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
           value={form.short_description}
           onChange={(event) => setField('short_description', event.target.value)}
           placeholder="One or two lines shown on cards and in search results."
+          className="min-w-0"
         />
         <TextArea
           label="Full Description"
@@ -405,44 +414,50 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
           value={form.description}
           onChange={(event) => setField('description', event.target.value)}
           placeholder="Full game description, features, and story overview."
+          className="min-w-0"
         />
       </Section>
 
       <Section title="Media" description="Images, trailer, and website links.">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 min-w-0">
           <TextInput
             label="Cover Image URL"
             value={form.cover_image}
             onChange={(event) => setField('cover_image', event.target.value)}
             placeholder="https://..."
+            className="min-w-0"
           />
           <TextInput
             label="Banner Image URL"
             value={form.banner_image}
             onChange={(event) => setField('banner_image', event.target.value)}
             placeholder="https://..."
+            className="min-w-0"
           />
           <TextInput
             label="Logo Image URL"
             value={form.logo_image}
             onChange={(event) => setField('logo_image', event.target.value)}
             placeholder="https://..."
+            className="min-w-0"
           />
           <TextInput
             label="Trailer URL"
             value={form.video_url}
             onChange={(event) => setField('video_url', event.target.value)}
             placeholder="https://youtube.com/watch?v=..."
+            className="min-w-0"
           />
           <TextInput
             label="Website URL"
             value={form.website_url}
             onChange={(event) => setField('website_url', event.target.value)}
             placeholder="https://..."
+            className="min-w-0"
           />
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 min-w-0">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-text-secondary">
               Screenshots
@@ -458,12 +473,12 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
             </Button>
           </div>
           {form.screenshots.map((url, index) => (
-            <div key={index} className="flex items-center gap-3">
+            <div key={index} className="flex items-center gap-3 min-w-0">
               <TextInput
                 value={url}
                 onChange={(event) => updateScreenshot(index, event.target.value)}
                 placeholder={`Screenshot ${index + 1} URL`}
-                className="flex-1"
+                className="flex-1 min-w-0"
               />
               <button
                 type="button"
@@ -479,14 +494,14 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
       </Section>
 
       <Section title="Badges" description="Custom badges shown on the game page. Add as many as you want.">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 min-w-0">
           {form.badges.map((badge, index) => (
-            <div key={index} className="flex items-center gap-3">
+            <div key={index} className="flex items-center gap-3 min-w-0">
               <TextInput
                 value={badge}
                 onChange={(event) => updateBadge(index, event.target.value)}
                 placeholder={`Badge ${index + 1}, e.g. Open World`}
-                className="flex-1"
+                className="flex-1 min-w-0"
               />
               <button
                 type="button"
@@ -506,11 +521,11 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
       </Section>
 
       <Section title="Download Mirrors" description="TeraBox, Pixeldrain, GoFile, MEGA, and more.">
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 min-w-0">
           {form.download_links.map((link, index) => (
             <div
               key={index}
-              className="flex flex-col gap-3 rounded-card border border-border-default bg-void-bg-secondary p-4"
+              className="flex flex-col gap-3 rounded-card border border-border-default bg-void-bg-secondary p-4 min-w-0"
             >
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-text-primary">
@@ -525,18 +540,20 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
                   <Trash2 className="size-4" />
                 </button>
               </div>
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 min-w-0">
                 <Select
                   label="Provider"
                   value={link.provider}
                   onChange={(event) => updateLink(index, 'provider', event.target.value)}
                   options={DOWNLOAD_PROVIDERS}
+                  className="min-w-0"
                 />
                 <TextInput
                   label="Mirror Name"
                   value={link.mirror_name}
                   onChange={(event) => updateLink(index, 'mirror_name', event.target.value)}
                   placeholder="e.g. Mirror 1"
+                  className="min-w-0"
                 />
                 <TextInput
                   label="Size (GB)"
@@ -548,9 +565,10 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
                   placeholder="e.g. 52.3"
                   disabled
                   hint="Synced from game size above."
+                  className="min-w-0"
                 />
               </div>
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 min-w-0">
                 <TextInput
                   label="Download URL"
                   required
@@ -581,13 +599,14 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
       </Section>
 
       <Section title="Content" description="Extras, tags, requirements, and installation steps.">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 min-w-0">
           <TextInput
             label="Features"
             value={form.featuresText}
             onChange={(event) => setField('featuresText', event.target.value)}
             placeholder="Open World, Multiplayer, 4K"
             hint="Comma-separated list."
+            className="min-w-0"
           />
           <TextInput
             label="Tags"
@@ -595,18 +614,21 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
             onChange={(event) => setField('tagsText', event.target.value)}
             placeholder="Open World, Horror, Co-op"
             hint="Comma-separated list."
+            className="min-w-0"
           />
         </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 min-w-0">
           <SystemRequirementsInput
             label="Minimum Requirements"
             value={form.minRequirements}
             onChange={(val) => setField('minRequirements', val)}
+            className="min-w-0"
           />
           <SystemRequirementsInput
             label="Recommended Requirements"
             value={form.recRequirements}
             onChange={(val) => setField('recRequirements', val)}
+            className="min-w-0"
           />
         </div>
         <TextArea
@@ -615,6 +637,7 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
           value={form.installation_instructions}
           onChange={(event) => setField('installation_instructions', event.target.value)}
           placeholder="Step-by-step installation guide for this build."
+          className="min-w-0"
         />
       </Section>
 
@@ -630,7 +653,7 @@ function GameFormFields({ initialGame, isEditing, gameId }) {
             </Link>
           </p>
         ) : (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 min-w-0">
             {collections.map((collection) => (
               <Checkbox
                 key={collection.id}

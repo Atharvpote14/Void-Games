@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, Outlet, Link, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, Link, useNavigate, useLocation } from 'react-router-dom'
 import {
   AlertTriangle,
   BarChart3,
@@ -120,11 +120,15 @@ function SidebarContent({ onNavigate }) {
 
 function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const location = useLocation()
+
+  // Force navbar visible on admin routes - admin pages shouldn't have scroll-hiding behavior
+  const isAdminRoute = location.pathname.startsWith('/admin')
 
   return (
     <div className="min-h-screen bg-void-bg">
-      <Navbar />
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border-default bg-void-sidebar lg:block pt-20">
+      <Navbar forceVisible={isAdminRoute} />
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border-default bg-void-sidebar lg:block pt-[60px]">
         <SidebarContent />
       </aside>
 
@@ -138,7 +142,7 @@ function AdminLayout() {
         <SidebarContent onNavigate={() => setMobileOpen(false)} />
       </Drawer>
 
-      <div className="lg:pl-64 pt-20">
+      <div className="lg:pl-64 pt-[60px]">
         <main className="p-4 md:p-6 lg:p-8">
           <Outlet />
         </main>
