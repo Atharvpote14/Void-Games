@@ -29,7 +29,7 @@ function AdminFixes() {
   const page = Number(searchParams.get('page')) || 1
   const search = searchParams.get('q') || ''
   const [searchInput, setSearchInput] = useState(search)
-  const [formOpen, setFormOpen] = useState(location.pathname.endsWith('/new'))
+  const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState(null)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)

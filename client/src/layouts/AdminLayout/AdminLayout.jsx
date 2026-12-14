@@ -20,6 +20,7 @@ import {
 import Logo from '@/components/common/Logo/Logo'
 import Avatar from '@/components/common/Avatar/Avatar'
 import Drawer from '@/components/modal/Drawer/Drawer'
+import Navbar from '@/components/navbar/Navbar/Navbar'
 import { useAuth } from '@/hooks/useAuth'
 import { cn } from '@/utils/cn'
 
@@ -122,7 +123,8 @@ function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-void-bg">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border-default bg-void-sidebar lg:block">
+      <Navbar />
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border-default bg-void-sidebar lg:block pt-20">
         <SidebarContent />
       </aside>
 
@@ -136,32 +138,7 @@ function AdminLayout() {
         <SidebarContent onNavigate={() => setMobileOpen(false)} />
       </Drawer>
 
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-border-default bg-void-navbar/80 px-4 backdrop-blur-xl md:px-6">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open admin menu"
-              className="grid size-10 cursor-pointer place-items-center rounded-xl border border-border-default text-text-secondary transition-colors hover:text-text-primary lg:hidden"
-            >
-              <Menu className="size-5" />
-            </button>
-            <span className="hidden font-display text-sm font-semibold tracking-wide text-text-muted sm:block">
-              Void Games Admin
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link
-              to="/"
-              className="hidden items-center gap-2 rounded-btn border border-border-default px-3.5 py-2 text-xs font-medium text-text-secondary transition-colors hover:border-border-hover hover:text-text-primary md:inline-flex"
-            >
-              <ExternalLink className="size-3.5" />
-              View site
-            </Link>
-          </div>
-        </header>
-
+      <div className="lg:pl-64 pt-20">
         <main className="p-4 md:p-6 lg:p-8">
           <Outlet />
         </main>
