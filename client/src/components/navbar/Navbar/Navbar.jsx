@@ -34,7 +34,7 @@ function NavbarMenu({ className, onNavigate }) {
   )
 }
 
-function Navbar({ forceVisible = false }) {
+function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -49,13 +49,6 @@ function Navbar({ forceVisible = false }) {
     const handleScroll = () => {
       const y = window.scrollY
       setScrolled(y > 12)
-
-      // If forceVisible is true (admin routes), always keep navbar visible
-      if (forceVisible) {
-        setHidden(false)
-        lastScrollY.current = y
-        return
-      }
 
       // Always show navbar when at or near top of page (≤ 120px)
       if (y <= 120) {
@@ -76,20 +69,13 @@ function Navbar({ forceVisible = false }) {
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [forceVisible])
+  }, [])
 
   // Ensure navbar is visible on initial load (handles page reload at scroll position)
   useEffect(() => {
     if (!isInitialized.current) return
     setHidden(false)
   }, [])
-
-  // Also force visibility when forceVisible prop changes
-  useEffect(() => {
-    if (forceVisible) {
-      setHidden(false)
-    }
-  }, [forceVisible])
 
   return (
     <>
